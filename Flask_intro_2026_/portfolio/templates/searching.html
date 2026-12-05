@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Searching{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Searching</h2>
+  <p>Type a list of values, the value to look for, and pick a search method.</p>
+  <form method="post">
+    <input name="numbers" placeholder="3, 8, 15, 4, 23, 16" value="{{ raw }}" required>
+    <input name="target" placeholder="Look for&hellip;" value="{{ target }}" required style="max-width:11rem">
+    <select name="algorithm" aria-label="Search method">
+      {% for key, (label, _, _) in algorithms.items() %}
+      <option value="{{ key }}" {{ 'selected' if key == chosen }}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <select name="speed" aria-label="Animation speed">
+      {% for key, label in speeds %}
+      <option value="{{ key }}" {{ 'selected' if key == speed }}>Speed: {{ label }}</option>
+      {% endfor %}
+    </select>
+    <button>Search</button>
+  </form>
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  {% if outcome %}
+  {% if outcome.index >= 0 %}
+  <div class="result">Found {{ outcome.target }} at index {{ outcome.index }}.</div>
+  {% else %}
+  <div class="error">{{ outcome.target }} isn't in the list.</div>
+  {% endif %}
+  <p class="meta">{{ name }} &middot; {{ outcome.comparisons }} comparison{{ '' if outcome.comparisons == 1 else 's' }}{% if note %} &middot; {{ note }}{% endif %}</p>
+
+  {% if anim %}
+  <div class="viz" id="search-viz">
+    <div class="cells" id="cells" role="img" aria-label="The list being searched"></div>
+    <div class="legend">
+      <span><i class="key k-cmp"></i>Checking now</span>
+      <span><i class="key k-seen"></i>Already checked</span>
+      <span><i class="key k-done"></i>Found</span>
+      <span><i class="key k-dim"></i>Ruled out</span>
+    </div>
+    {% include '_player.html' %}
+  </div>
+  <script type="application/json" id="search-data">{{ anim | tojson }}</script>
+  {% elif too_many %}
+  <p class="meta">The animation is shown for up to {{ limit }} values. Try a shorter list to watch it.</p>
+  {% endif %}
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+{% if anim %}
+<script src="{{ url_for('static', filename='anim.js') }}"></script>
+<script src="{{ url_for('static', filename='searching.js') }}"></script>
+{% endif %}
+{% endblock %}

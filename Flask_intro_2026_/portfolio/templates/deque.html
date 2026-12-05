@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Deque{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Deque</h2>
+  <p>A double-ended queue. Add or remove at either the front or the rear.</p>
+  <form method="post">
+    <input name="value" placeholder="Value">
+    <button name="action" value="add_front">Add to front</button>
+    <button name="action" value="add_rear">Add to rear</button>
+    <button name="action" value="remove_front" class="alt">Remove front</button>
+    <button name="action" value="remove_rear" class="alt">Remove rear</button>
+  </form>
+  {% if message %}<div class="result">{{ message }}</div>{% endif %}
+  <div class="list">
+    <span class="null">front</span>
+    {% for item in items %}<span class="arrow">&harr;</span><span class="node">{{ item }}</span>{% endfor %}
+    <span class="arrow">&harr;</span><span class="null">rear</span>
+  </div>
+  {% if not items %}<p class="empty">The deque is empty. Add your first value above.</p>{% endif %}
+</div>
+{% endblock %}

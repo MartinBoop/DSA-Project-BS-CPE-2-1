@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Binary tree{% endblock %}
+{% macro draw(n) %}
+<li>
+  <span class="node">{{ n.value }}</span>
+  {% if n.left or n.right %}
+  <ul>
+    {% if n.left %}{{ draw(n.left) }}{% else %}<li><span class="node ghost"></span></li>{% endif %}
+    {% if n.right %}{{ draw(n.right) }}{% else %}<li><span class="node ghost"></span></li>{% endif %}
+  </ul>
+  {% endif %}
+</li>
+{% endmacro %}
+{% block content %}
+<div class="card">
+  <h2>Binary tree</h2>
+  <p>A binary search tree: smaller values go left, larger go right. Insert, search or delete values.</p>
+  <form method="post">
+    <input name="value" placeholder="Value">
+    <button name="action" value="insert">Insert</button>
+    <button name="action" value="search" class="alt">Search</button>
+    <button name="action" value="delete" class="alt">Delete</button>
+    <button name="action" value="clear" class="alt" formnovalidate>Clear</button>
+  </form>
+  {% if message %}<div class="result">{{ message }}</div>{% endif %}
+  {% if tree %}
+  <div class="tree-wrap"><div class="tree"><ul>{{ draw(tree) }}</ul></div></div>
+  <p class="meta">Height: {{ height }}</p>
+  <dl class="trav">
+    {% for name, values in traversals %}
+    <dt>{{ name }}</dt><dd>{{ values | join(', ') }}</dd>
+    {% endfor %}
+  </dl>
+  {% else %}
+  <p class="empty">The tree is empty. Insert your first value above.</p>
+  {% endif %}
+</div>
+{% endblock %}

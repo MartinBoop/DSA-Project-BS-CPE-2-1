@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Sorting{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Sorting</h2>
+  <p>Type some values separated by commas or spaces, pick a sorting method, and watch it work.</p>
+  <form method="post">
+    <input name="numbers" placeholder="5, 2, 9, 1, 7" value="{{ raw }}" required>
+    <select name="algorithm" aria-label="Sorting method">
+      {% for key, (label, _) in algorithms.items() %}
+      <option value="{{ key }}" {{ 'selected' if key == chosen }}>{{ label }}</option>
+      {% endfor %}
+    </select>
+    <select name="order" aria-label="Order">
+      <option value="asc" {{ 'selected' if order == 'asc' }}>Ascending</option>
+      <option value="desc" {{ 'selected' if order == 'desc' }}>Descending</option>
+    </select>
+    <select name="speed" aria-label="Animation speed">
+      {% for key, label in speeds %}
+      <option value="{{ key }}" {{ 'selected' if key == speed }}>Speed: {{ label }}</option>
+      {% endfor %}
+    </select>
+    <button>Sort</button>
+  </form>
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  {% if result is not none %}
+  <div class="result">{{ result | join(', ') }}</div>
+  <p class="meta">{{ name }} &middot; {{ comparisons }} comparisons &middot; from {{ original | join(', ') }}</p>
+
+  {% if anim %}
+  <div class="viz" id="sort-viz">
+    <div class="bars" id="bars" role="img" aria-label="Bar graph of the values being sorted"></div>
+    <div class="legend">
+      <span><i class="key k-cmp"></i>Comparing</span>
+      <span><i class="key k-swap"></i>Moving</span>
+      <span><i class="key k-mark"></i>Pivot / smallest so far</span>
+      <span><i class="key k-done"></i>In its final place</span>
+    </div>
+    {% include '_player.html' %}
+  </div>
+  <script type="application/json" id="sort-data">{{ anim | tojson }}</script>
+  {% elif too_many %}
+  <p class="meta">The animation is shown for up to {{ limit }} values. Try a shorter list to watch it.</p>
+  {% endif %}
+
+  <div class="list">
+    {% for item in result %}<span class="node">{{ item }}</span>{% endfor %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+{% if anim %}
+<script src="{{ url_for('static', filename='anim.js') }}"></script>
+<script src="{{ url_for('static', filename='sorting.js') }}"></script>
+{% endif %}
+{% endblock %}

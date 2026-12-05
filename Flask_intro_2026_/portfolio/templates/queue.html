@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Queue{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Queue</h2>
+  <p>First in, first out. Enqueue at the rear, dequeue from the front.</p>
+  <form method="post">
+    <input name="value" placeholder="Value">
+    <button name="action" value="enqueue">Enqueue</button>
+    <button name="action" value="dequeue" class="alt">Dequeue</button>
+    <button name="action" value="peek" class="alt">Peek</button>
+  </form>
+  {% if message %}<div class="result">{{ message }}</div>{% endif %}
+  <div class="list">
+    <span class="null">front</span>
+    {% for item in items %}<span class="arrow">&rarr;</span><span class="node">{{ item }}</span>{% endfor %}
+    <span class="arrow">&rarr;</span><span class="null">rear</span>
+  </div>
+  {% if not items %}<p class="empty">The queue is empty. Enqueue your first value above.</p>{% endif %}
+</div>
+{% endblock %}

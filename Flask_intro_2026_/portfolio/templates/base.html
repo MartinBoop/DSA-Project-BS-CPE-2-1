@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}My Portfolio{% endblock %}</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<nav>
+  <a class="brand" href="{{ url_for('index') }}">John <span>Marvin</span> Martin</a>
+  <div class="links">
+    <a href="{{ url_for('index') }}" class="{{ 'on' if request.path == '/' }}">Home</a>
+    <a href="{{ url_for('profile') }}" class="{{ 'on' if request.path == '/profile' }}">Profile</a>
+    <a href="{{ url_for('works') }}" class="{{ 'on' if request.path.startswith('/works') }}">Works</a>
+    <a href="{{ url_for('contact') }}" class="{{ 'on' if request.path == '/contact' }}">Contact</a>
+  </div>
+</nav>
+<main>
+  {% if request.path.startswith('/works') %}
+  <div class="tabs">
+    <a href="{{ url_for('works') }}" class="{{ 'on' if request.path == url_for('works') }}">To uppercase</a>
+    <a href="{{ url_for('acircle') }}" class="{{ 'on' if request.path == url_for('acircle') }}">Circle area</a>
+    <a href="{{ url_for('atriangle') }}" class="{{ 'on' if request.path == url_for('atriangle') }}">Triangle area</a>
+    <a href="{{ url_for('linked_list') }}" class="{{ 'on' if request.path == url_for('linked_list') }}">Linked list</a>
+    <a href="{{ url_for('stack') }}" class="{{ 'on' if request.path == url_for('stack') }}">Stack</a>
+    <a href="{{ url_for('queue') }}" class="{{ 'on' if request.path == url_for('queue') }}">Queue</a>
+    <a href="{{ url_for('deque_page') }}" class="{{ 'on' if request.path == url_for('deque_page') }}">Deque</a>
+    <a href="{{ url_for('binary_tree') }}" class="{{ 'on' if request.path == url_for('binary_tree') }}">Binary tree</a>
+    <a href="{{ url_for('sorting') }}" class="{{ 'on' if request.path == url_for('sorting') }}">Sorting</a>
+    <a href="{{ url_for('searching') }}" class="{{ 'on' if request.path == url_for('searching') }}">Searching</a>
+    <a href="{{ url_for('infix_postfix') }}" class="{{ 'on' if request.path == url_for('infix_postfix') }}">Infix / Postfix</a>
+  </div>
+  {% endif %}
+  {% block content %}{% endblock %}
+</main>
+{% block scripts %}{% endblock %}
+</body>
+</html>

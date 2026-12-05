@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Infix / Postfix{% endblock %}
+{% block content %}
+<div class="card">
+  <h2>Infix to postfix</h2>
+  <p>Use + - * / ^ and brackets, with numbers or letters. Example: (A + B) * C</p>
+  <form method="post">
+    <input name="expression" placeholder="(3 + 4) * 2" value="{{ expr }}" required>
+    <button>Convert</button>
+  </form>
+  {% if error %}<div class="error">{{ error }}</div>{% endif %}
+  {% if postfix %}
+  <div class="result">{{ postfix | join(' ') }}</div>
+  <div class="list">
+    {% for t in postfix %}<span class="node">{{ t }}</span>{% endfor %}
+  </div>
+  {% if value is not none %}<p class="meta">Value: {{ value }}</p>{% endif %}
+  {% endif %}
+</div>
+{% endblock %}
